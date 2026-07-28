@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Bell, Building2, ChevronDown, Megaphone } from "lucide-react";
 import { useLocation, useNavigate } from "react-router-dom";
+import { useNotifications } from "../hooks/useNotifications";
 
 // ── Types ──────────────────────────────────────────────────────────────────────
 
@@ -176,12 +177,15 @@ function UserMenu() {
 export default function Header({
   pageTitle = "Boshqaruv paneli",
   pageSubtitle,
-  notificationCount = 3,
+  notificationCount,
   companyName = "Ko'prikQurilish AJ",
   onNotificationClick,
   onCompanyClick,
 }: HeaderProps) {
   const subtitle = pageSubtitle ?? getUzbekDate();
+  const navigate = useNavigate();
+  const { data: notifications } = useNotifications();
+  const unreadCount = (notifications ?? []).filter((n) => !n.is_read).length;
 
   return (
     <header
@@ -199,8 +203,8 @@ export default function Header({
       <div className="flex items-center gap-3">
         {/* Bell */}
         <NotificationBell
-          count={notificationCount}
-          onClick={onNotificationClick}
+          count={notificationCount ?? unreadCount}
+          onClick={onNotificationClick ?? (() => navigate("/notifications"))}
         />
 
         {/* Company */}

@@ -15,6 +15,7 @@ import {
   Settings,
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import { useNotifications } from "../hooks/useNotifications";
 
 // ── Types ──────────────────────────────────────────────────────────────────────
 
@@ -87,7 +88,6 @@ const ASOSIY: NavItem[] = [
     label: "Bildirishnomalar",
     icon: <Bell size={18} />,
     href: "/notifications",
-    badge: 3,
   },
   {
     label: "Foydalanuvchilar",
@@ -250,6 +250,8 @@ function FooterCopyright() {
 export default function Sidebar({ activeItem = "/" }: SidebarProps) {
   const [active, setActive] = useState(activeItem);
   const navigate = useNavigate();
+  const { data: notifications } = useNotifications();
+  const unreadCount = (notifications ?? []).filter((n) => !n.is_read).length;
   const handleClick = (href: string) => {
     setActive(href);
     navigate(href);
@@ -286,7 +288,7 @@ export default function Sidebar({ activeItem = "/" }: SidebarProps) {
         {ASOSIY.map((item) => (
           <NavLink
             key={item.href}
-            item={item}
+            item={item.href === "/notifications" && unreadCount > 0 ? { ...item, badge: unreadCount } : item}
             isActive={active === item.href}
             onClick={() => handleClick(item.href)}
           />

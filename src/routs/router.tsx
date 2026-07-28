@@ -16,6 +16,9 @@ import ShartnomalarPage from "../pages/shartnomalar/ShartnomalarPage";
 import ShartnomaDetailPage from "../pages/shartnomalar/ShartnomaDetailPage";
 import MaterialsPage from "../pages/materials/MaterialsPage";
 import MaterialDetailPage from "../pages/materials/MaterialDetailPage";
+import NotificationsPage from "../pages/notifications/NotificationsPage";
+import PurchasesPage from "../pages/purchases/PurchasesPage";
+import PurchaseOrderDetailPage from "../pages/purchases/PurchaseOrderDetailPage";
 
 const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
   const accessToken = useAuthStore((state) => state.accessToken);
@@ -88,6 +91,18 @@ const router = createBrowserRouter([
       {
         path: "/materials/:id",
         element: <MaterialDetailPage />,
+      },
+      {
+        path: "/notifications",
+        element: <NotificationsPage />,
+      },
+      {
+        path: "/purchases",
+        element: <PurchasesPage />,
+      },
+      {
+        path: "/purchases/:id",
+        element: <PurchaseOrderDetailPage />,
       },
 
       {
